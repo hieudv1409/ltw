@@ -1,0 +1,47 @@
+<!-- Template dashboard chứa thẻ thống kê, khu vực biểu đồ và lịch hẹn sắp tới. -->
+<template id="dashboardTemplate">
+  <div class="row g-3 mb-4" data-dashboard-stats></div>
+  <div class="row g-3 mb-4" data-dashboard-charts></div>
+  <div class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Lịch hẹn gần đây</h2>
+      </div>
+      <button class="btn btn-primary" onclick="setPage('appointments')">
+        Xem lịch hẹn <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+    </div>
+    <div data-dashboard-appointments></div>
+  </div>
+</template>
+
+<!-- Khuôn biểu đồ tròn; JavaScript điền tiêu đề, hình vẽ và chú giải. -->
+<template id="dashboardChartTemplate">
+  <div class="col-lg-6">
+    <section class="panel chart-card">
+      <div class="panel-heading">
+        <div>
+          <h2 data-chart-title></h2>
+          <p>Phân bố theo trạng thái</p>
+        </div>
+      </div>
+      <div class="chart-content">
+        <div class="pie-chart" role="img" data-chart-graphic></div>
+        <ul class="chart-legend" data-chart-legend></ul>
+      </div>
+    </section>
+  </div>
+</template>
+
+<!-- Khuôn thẻ thống kê; JavaScript điền nhãn, giá trị và biểu tượng. -->
+<template id="dashboardStatTemplate">
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div>
+        <div class="stat-label" data-stat-label></div>
+        <div class="stat-value" data-stat-value></div>
+      </div>
+      <span class="stat-icon" data-stat-icon><i></i></span>
+    </div>
+  </div>
+</template>

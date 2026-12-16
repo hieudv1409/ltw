@@ -1,0 +1,123 @@
+<!-- Template bảng lịch hẹn, các ô lọc, phân trang và trạng thái rỗng. -->
+<template id="appointmentsTemplate">
+  <div class="panel">
+    <div class="panel-toolbar">
+      <div>
+        <h2>Tất cả lịch hẹn</h2>
+        <p><span data-appointment-count></span> lịch hẹn</p>
+      </div>
+      <div class="appointment-filters">
+        <div class="appointment-search d-flex flex-row flex-nowrap">
+          <div class="appointment-search-input">
+            <i class="bi bi-search"></i>
+            <input
+              id="appointmentSearchInput"
+              class="form-control"
+              placeholder="Nhập giá trị tìm kiếm"
+              aria-label="Giá trị tìm kiếm lịch hẹn"
+            >
+          </div>
+          <select id="appointmentSearchField" class="form-select" aria-label="Tìm kiếm theo">
+            <option value="" selected>Chưa lọc</option>
+            <option value="customer">Tên khách hàng</option>
+            <option value="staff">Người phụ trách</option>
+            <option value="starts_at">Thời gian bắt đầu</option>
+          </select>
+        </div>
+        <select id="appointmentStatusFilter" class="form-select" aria-label="Lọc theo trạng thái">
+          <option value="" selected>Tất cả trạng thái</option>
+          <option value="scheduled">Đã lên lịch</option>
+          <option value="confirmed">Đã xác nhận</option>
+          <option value="completed">Hoàn thành</option>
+          <option value="cancelled">Bị hủy</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle appointment-table">
+        <thead>
+          <tr>
+            <th>Tiêu đề</th>
+            <th>Khách hàng</th>
+            <th>Nhân viên</th>
+            <th>Bắt đầu</th>
+            <th>Kết thúc</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody data-appointment-rows></tbody>
+      </table>
+    </div>
+    <div class="table-pagination" data-pagination></div>
+    <div class="empty-state d-none" data-appointment-empty>Chưa có lịch hẹn.</div>
+  </div>
+</template>
+
+<!-- Modal tạo lịch hẹn; JS tải lựa chọn khách hàng/nhân viên trước khi mở. -->
+<div class="modal fade" id="appointmentModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <form id="appointmentForm">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">LÊN LỊCH TƯƠNG TÁC</span>
+            <h5 class="modal-title">Tạo lịch hẹn</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Khách hàng *</label>
+              <select name="customer_id" class="form-select" required></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Nhân viên phụ trách</label>
+              <select name="assigned_to" class="form-select"></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Tiêu đề *</label>
+              <input name="title" class="form-control" required placeholder="Ví dụ: Tư vấn sản phẩm">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Loại</label>
+              <select name="type" class="form-select">
+                <option value="meeting">Gặp mặt</option>
+                <option value="call">Cuộc gọi</option>
+                <option value="email">Email</option>
+                <option value="other">Khác</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Bắt đầu *</label>
+              <input name="starts_at" type="datetime-local" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Kết thúc *</label>
+              <input name="ends_at" type="datetime-local" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Nhắc lúc</label>
+              <input name="remind_at" type="datetime-local" class="form-control">
+            </div>
+            <div class="col-md-6" data-admin-only hidden>
+              <label class="form-label">Trạng thái</label>
+              <select name="status" class="form-select">
+                <option value="scheduled">Đã lên lịch</option>
+                <option value="confirmed">Đã xác nhận</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Ghi chú</label>
+              <textarea name="notes" class="form-control" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+          <button class="btn btn-primary" type="submit">Tạo lịch hẹn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,142 @@
+/* Thẻ số liệu tổng quan và màu nhận diện của từng chỉ số. */
+.stat-card {
+  background: #fff;
+  border: 1px solid #e6edef;
+  border-radius: 11px;
+  box-shadow: 0 5px 18px #233f4d0a;
+}
+
+.stat-card {
+  padding: 21px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 126px;
+}
+
+.stat-label {
+  color: #718692;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-value {
+  font: 800 28px Manrope;
+  margin-top: 8px;
+}
+
+.stat-foot {
+  color: #91a0a8;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.stat-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 18px;
+}
+
+.stat-icon.blue {
+  background: #e4f2fc;
+  color: #318bd0;
+}
+
+.stat-icon.violet {
+  background: #f1eafb;
+  color: #8a63c7;
+}
+
+.stat-icon.orange {
+  background: #fff4e3;
+  color: #d69a32;
+}
+
+/* Bố cục biểu đồ tròn và chú giải trạng thái. */
+.chart-card {
+  height: 100%;
+}
+
+.chart-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 64px);
+  min-height: 230px;
+  padding: 24px;
+}
+
+.pie-chart {
+  width: 168px;
+  height: 168px;
+  flex: 0 0 168px;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 5px 16px #233f4d14;
+}
+
+.chart-legend {
+  display: grid;
+  gap: 15px;
+  min-width: 150px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chart-legend li,
+.chart-legend-label {
+  display: flex;
+  align-items: center;
+}
+
+.chart-legend li {
+  justify-content: space-between;
+  gap: 16px;
+  color: #536c79;
+  font-size: 12px;
+}
+
+.chart-legend-label {
+  gap: 9px;
+}
+
+.chart-legend-dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+  background: var(--chart-color);
+}
+
+.chart-legend li strong {
+  color: #263d4c;
+  white-space: nowrap;
+}
+
+.chart-legend li small {
+  margin-left: 3px;
+  color: #8799a2;
+  font-weight: 500;
+}
+
+/* Thu nhỏ biểu đồ và giảm khoảng cách trên thiết bị di động. */
+@media (max-width: 575px) {
+  .chart-content {
+    gap: 20px;
+    padding: 20px 14px;
+  }
+
+  .pie-chart {
+    width: 132px;
+    height: 132px;
+    flex-basis: 132px;
+  }
+
+  .chart-legend {
+    min-width: 0;
+  }
+}

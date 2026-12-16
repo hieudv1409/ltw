@@ -1,0 +1,37 @@
+/* Danh sách hoạt động và từng hàng nội dung nhật ký. */
+.activity-list {
+  padding: 4px 22px;
+}
+
+.activity-item {
+  display: flex;
+  gap: 13px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.activity-item:last-child {
+  border: 0;
+}
+
+/* Biểu tượng loại hoạt động và kiểu chữ mô tả/thời gian. */
+.activity-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #e4f2fc;
+  color: #318bd0;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.activity-item p {
+  margin: 5px 0;
+  color: #5e7380;
+}
+
+.activity-item small {
+  color: #8a9aa3;
+  font-size: 10px;
+}

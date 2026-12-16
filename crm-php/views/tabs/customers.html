@@ -1,0 +1,117 @@
+<!-- Template danh sách, ô tìm kiếm/bộ lọc và nút xuất PDF của khách hàng. -->
+<template id="customersTemplate">
+  <div class="panel">
+    <div class="panel-toolbar">
+      <div>
+        <h2>Danh sách khách hàng</h2>
+        <p><span data-customer-count></span> hồ sơ khách hàng</p>
+      </div>
+      <div class="customer-filters">
+        <div class="search-box d-flex flex-row flex-nowrap">
+          <div class="search-input">
+            <i class="bi bi-search"></i>
+            <input
+              id="searchInput"
+              class="form-control"
+              placeholder="Nhập giá trị tìm kiếm"
+              aria-label="Giá trị tìm kiếm"
+            >
+          </div>
+          <select id="searchField" class="form-select" aria-label="Tìm kiếm theo">
+            <option value="" selected>Chưa lọc</option>
+            <option value="name">Tên khách hàng</option>
+            <option value="company">Công ty</option>
+          </select>
+        </div>
+        <select id="customerGroupFilter" class="form-select" aria-label="Lọc theo nhóm khách hàng">
+          <option value="" selected>Tất cả nhóm</option>
+          <option value="Bình thường">Bình thường</option>
+          <option value="Tiềm năng">Tiềm năng</option>
+          <option value="VIP">VIP</option>
+        </select>
+        <button type="button" class="btn btn-primary customer-export-btn" data-export-customers>
+          <i class="bi bi-file-earmark-pdf me-1"></i>Xuất PDF
+        </button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Khách hàng</th>
+            <th>Liên hệ</th>
+            <th>Nhóm / nguồn</th>
+            <th>Cơ hội thành công / tổng</th>
+            <th>Ngày tạo</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody data-customer-rows></tbody>
+      </table>
+    </div>
+    <div class="table-pagination" data-pagination></div>
+    <div class="empty-state d-none" data-customer-empty>
+      Chưa có khách hàng phù hợp.
+    </div>
+  </div>
+</template>
+
+<!-- Modal dùng chung để thêm mới hoặc chỉnh sửa hồ sơ khách hàng. -->
+<div class="modal fade" id="customerModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <form id="customerForm">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">HỒ SƠ KHÁCH HÀNG</span>
+            <h5 class="modal-title">Thêm khách hàng</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" name="id">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Tên khách hàng *</label>
+              <input class="form-control" name="name" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Công ty</label>
+              <input class="form-control" name="company">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input class="form-control" name="email" type="email">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Số điện thoại</label>
+              <input class="form-control" name="phone">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Ngày sinh</label>
+              <input class="form-control" name="date_of_birth" type="date">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phân loại khách hàng</label>
+              <div class="form-control-plaintext py-2">
+                Tự động theo số cơ hội thành công.
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Nguồn</label>
+              <input class="form-control" name="source" placeholder="Website, giới thiệu...">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Địa chỉ</label>
+              <input class="form-control" name="address">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+          <button class="btn btn-primary" type="submit">Lưu khách hàng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

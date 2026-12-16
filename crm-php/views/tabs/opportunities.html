@@ -1,0 +1,127 @@
+<!-- Template bảng cơ hội với tìm kiếm, lọc trạng thái/ưu tiên và phân trang. -->
+<template id="opportunitiesTemplate">
+  <div class="panel">
+    <div class="panel-toolbar">
+      <div>
+        <h2>Cơ hội bán hàng</h2>
+        <p><span data-opportunity-count></span> cơ hội đang được theo dõi</p>
+      </div>
+      <div class="opportunity-filters">
+        <div class="opportunity-search">
+          <div class="opportunity-search-input">
+            <i class="bi bi-search"></i>
+            <input
+              id="opportunitySearchInput"
+              class="form-control"
+              placeholder="Nhập giá trị tìm kiếm"
+              aria-label="Giá trị tìm kiếm cơ hội"
+            >
+          </div>
+          <select id="opportunitySearchField" class="form-select" aria-label="Tìm kiếm theo">
+            <option value="" selected>Chưa lọc</option>
+            <option value="customer">Khách hàng</option>
+            <option value="staff">Người phụ trách</option>
+            <option value="title">Tên dự án</option>
+          </select>
+        </div>
+        <select id="opportunityPriorityFilter" class="form-select" aria-label="Lọc theo độ ưu tiên">
+          <option value="" selected>Tất cả độ ưu tiên</option>
+          <option value="low">Thấp</option>
+          <option value="medium">Trung bình</option>
+          <option value="high">Cao</option>
+        </select>
+        <select id="opportunityStageFilter" class="form-select" aria-label="Lọc theo giai đoạn">
+          <option value="" selected>Tất cả giai đoạn</option>
+          <option value="in_progress">Đang triển khai</option>
+          <option value="won">Thành công</option>
+          <option value="lost">Thất bại</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle opportunity-table">
+        <thead>
+          <tr>
+            <th>Cơ hội</th>
+            <th>Khách hàng</th>
+            <th>Phụ trách</th>
+            <th>Giá trị</th>
+            <th>Giai đoạn</th>
+            <th>Ưu tiên</th>
+            <th>Dự kiến chốt</th>
+          </tr>
+        </thead>
+        <tbody data-opportunity-rows></tbody>
+      </table>
+    </div>
+    <div class="table-pagination" data-pagination></div>
+    <div class="empty-state d-none" data-opportunity-empty>
+      Chưa có cơ hội bán hàng.
+    </div>
+  </div>
+</template>
+
+<!-- Modal tạo cơ hội mới; các lựa chọn khách hàng/nhân viên được tải bằng JavaScript. -->
+<div class="modal fade" id="opportunityModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <form id="opportunityForm">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">ĐƯỜNG ỐNG BÁN HÀNG</span>
+            <h5 class="modal-title">Tạo cơ hội</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Khách hàng *</label>
+              <select name="customer_id" class="form-select" required></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Tiêu đề *</label>
+              <input name="title" class="form-control" required>
+            </div>
+            <div class="col-md-6" data-admin-only hidden>
+              <label class="form-label">Nhân viên phụ trách</label>
+              <select name="assigned_to" class="form-select"></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Giá trị (VND)</label>
+              <input name="value" type="number" min="0" step="1000" class="form-control" value="0">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Giai đoạn</label>
+              <select name="stage" class="form-select">
+                <option value="in_progress" selected>Đang triển khai</option>
+                <option value="won">Thành công</option>
+                <option value="lost">Thất bại</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Ưu tiên</label>
+              <select name="priority" class="form-select">
+                <option value="low">Thấp</option>
+                <option value="medium" selected>Trung bình</option>
+                <option value="high">Cao</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Ngày dự kiến chốt</label>
+              <input name="expected_close" type="date" class="form-control">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Mô tả</label>
+              <textarea name="description" class="form-control"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+          <button class="btn btn-primary" type="submit">Tạo cơ hội</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
