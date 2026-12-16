@@ -1,0 +1,106 @@
+/* Giữ cột thời gian dễ đọc và phân biệt màu các trạng thái lịch hẹn. */
+.appointment-table td:nth-child(4),
+.appointment-table td:nth-child(5) {
+  white-space: nowrap;
+}
+
+.appointment-status {
+  font-weight: 600;
+}
+
+.appointment-status-scheduled {
+  border-color: #b6d4fe;
+  background-color: #cfe2ff;
+  color: #084298;
+}
+
+.appointment-status-confirmed {
+  border-color: #9ec5fe;
+  background-color: #cfe2ff;
+  color: #084298;
+}
+
+.appointment-status-completed {
+  border-color: #a3cfbb;
+  background-color: #d1e7dd;
+  color: #0a3622;
+}
+
+.appointment-status-cancelled {
+  border-color: #f1aeb5;
+  background-color: #f8d7da;
+  color: #b02a37;
+}
+
+/* Bố trí ô tìm kiếm và bộ lọc trạng thái của lịch hẹn. */
+.appointment-search {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: 380px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.appointment-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: min(100%, 620px);
+  min-width: 0;
+}
+
+.appointment-filters > .form-select {
+  flex: 0 1 155px;
+  min-width: 110px;
+  font-size: 12px;
+}
+
+.appointment-search-input {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+}
+
+.appointment-search-input i {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca5b4;
+}
+
+.appointment-search-input input {
+  padding-left: 33px;
+  font-size: 12px;
+}
+
+.appointment-search > .form-select {
+  flex: 0 0 160px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+/* Cho phép thanh lọc cuộn ngang trên điện thoại. */
+@media (max-width: 575px) {
+  .appointment-filters {
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 3px;
+  }
+
+  .appointment-search {
+    flex: 0 0 310px;
+    width: 310px;
+  }
+
+  .appointment-filters > .form-select {
+    flex: 0 0 145px;
+    min-width: 145px;
+  }
+}

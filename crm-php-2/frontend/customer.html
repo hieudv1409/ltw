@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{CSRF_TOKEN}}">
+    <title>Khách hàng · Kết Nối CRM</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    >
+    <link href="frontend/assets/css/common.css?v=5" rel="stylesheet">
+    <link href="frontend/assets/css/customers.css?v=10" rel="stylesheet">
+  </head>
+
+  <body
+    data-user-id="{{USER_ID}}"
+    data-user-role="{{USER_ROLE}}"
+    data-page="customers"
+  >
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.php">
+          <span class="brand-mark">K</span>
+          <span>
+            Kết Nối
+            <small>CRM WORKSPACE</small>
+          </span>
+        </a>
+
+        <div class="side-label">KHÔNG GIAN LÀM VIỆC</div>
+
+        <nav class="nav flex-column" id="mainNav">
+          <a class="nav-link" href="index.php" data-page="dashboard">
+            <i class="bi bi-grid-1x2"></i>
+            Tổng quan
+          </a>
+          <a class="nav-link" href="index.php?page=customers" data-page="customers">
+            <i class="bi bi-people"></i>
+            Khách hàng
+          </a>
+          <a class="nav-link" href="index.php?page=opportunities" data-page="opportunities">
+            <i class="bi bi-graph-up-arrow"></i>
+            Cơ hội bán hàng
+          </a>
+          <a class="nav-link" href="index.php?page=appointments" data-page="appointments">
+            <i class="bi bi-calendar3"></i>
+            Lịch hẹn
+            <span class="notif-count ms-auto d-none"></span>
+          </a>
+          <a class="nav-link" href="index.php?page=activities" data-page="activities">
+            <i class="bi bi-chat-square-text"></i>
+            Hoạt động
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="avatar">{{USER_INITIAL}}</div>
+          <div class="user-meta">
+            <strong>{{USER_NAME}}</strong>
+            <span>{{USER_ROLE_LABEL}}</span>
+          </div>
+          <a class="logout" href="logout.php" title="Đăng xuất">
+            <i class="bi bi-box-arrow-right"></i>
+          </a>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="btn btn-light d-lg-none" id="menuToggle">
+            <i class="bi bi-list"></i>
+          </button>
+          <div>
+            <span class="text-secondary small">Xin chào,</span>
+            <strong class="ms-1">{{USER_NAME}}</strong>
+          </div>
+          <div class="topbar-right">
+            <span class="live-dot"></span>
+            <span>Hệ thống đang hoạt động</span>
+            <span class="today" id="today"></span>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">DANH BẠ</div>
+              <h1>Khách hàng</h1>
+              <p>Quản lý hồ sơ và xây dựng mối quan hệ bền vững.</p>
+            </div>
+            <button class="btn btn-primary" id="createCustomer">
+              <i class="bi bi-plus-lg me-2"></i>
+              Thêm khách hàng
+            </button>
+          </div>
+
+          <div id="content"></div>
+        </div>
+      </main>
+    </div>
+
+    <div
+      class="toast-container position-fixed top-0 end-0 p-3"
+      id="toastHost"
+    ></div>
+
+    <template id="customersTemplate">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div>
+            <h2>Danh sách khách hàng</h2>
+            <p><span data-customer-count></span> hồ sơ khách hàng</p>
+          </div>
+
+          <div class="customer-filters">
+            <div class="search-box d-flex flex-row flex-nowrap">
+              <div class="search-input">
+                <i class="bi bi-search"></i>
+                <input
+                  id="searchInput"
+                  class="form-control"
+                  placeholder="Nhập giá trị tìm kiếm"
+                  aria-label="Giá trị tìm kiếm"
+                >
+              </div>
+              <select
+                id="searchField"
+                class="form-select"
+                aria-label="Tìm kiếm theo"
+              >
+                <option value="" selected>Tìm theo</option>
+                <option value="name">Tên khách hàng</option>
+                <option value="company">Công ty</option>
+              </select>
+            </div>
+
+            <select
+              id="customerGroupFilter"
+              class="form-select"
+              aria-label="Lọc theo nhóm khách hàng"
+            >
+              <option value="" selected>Tất cả nhóm</option>
+              <option value="Bình thường">Bình thường</option>
+              <option value="Tiềm năng">Tiềm năng</option>
+              <option value="VIP">VIP</option>
+            </select>
+
+            <button
+              type="button"
+              class="btn btn-primary customer-export-btn"
+              data-export-customers
+            >
+              <i class="bi bi-file-earmark-pdf me-1"></i>
+              Xuất PDF
+            </button> 
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Khách hàng</th>
+                <th>Liên hệ</th>
+                <th>Nhóm / nguồn</th>
+                <th>Cơ hội thành công / tổng</th>
+                <th>Ngày tạo</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody data-customer-rows></tbody>
+          </table>
+        </div>
+
+        <div class="table-pagination" data-pagination></div>
+        <div class="empty-state d-none" data-customer-empty>
+          Chưa có khách hàng phù hợp.
+        </div>
+      </div>
+    </template>
+
+    <div class="modal fade" id="customerModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <form id="customerForm">
+            <div class="modal-header">
+              <div>
+                <span class="eyebrow">HỒ SƠ KHÁCH HÀNG</span>
+                <h5 class="modal-title">Thêm khách hàng</h5>
+              </div>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+              ></button>
+            </div>
+
+            <div class="modal-body">
+              <input type="hidden" name="id">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Tên khách hàng *</label>
+                  <input class="form-control" name="name" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Công ty</label>
+                  <input class="form-control" name="company">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email</label>
+                  <input class="form-control" name="email" type="email">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Số điện thoại</label>
+                  <input class="form-control" name="phone">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Ngày sinh</label>
+                  <input class="form-control" name="date_of_birth" type="date">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Phân loại khách hàng</label>
+                  <div class="form-control-plaintext py-2">
+                    Tự động theo số cơ hội thành công.
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Nguồn</label>
+                  <input
+                    class="form-control"
+                    name="source"
+                    placeholder="Website, giới thiệu..."
+                  >
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Địa chỉ</label>
+                  <input class="form-control" name="address">
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-light"
+                data-bs-dismiss="modal"
+              >
+                Hủy
+              </button>
+              <button class="btn btn-primary" type="submit">
+                Lưu khách hàng
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+    <script
+      type="module"
+      src="frontend/assets/js/tabs/customers.js?v=18"
+    ></script>
+  </body>
+</html>

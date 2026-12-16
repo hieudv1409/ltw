@@ -1,0 +1,144 @@
+/* Bố cục thông tin khách hàng, nhãn phân nhóm và số cơ hội. */
+.customer-cell {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 170px;
+}
+
+.customer-cell small {
+  display: block;
+  font-size: 10px;
+  color: #939cac;
+  margin-top: 3px;
+}
+
+.avatar-sm {
+  width: 31px;
+  height: 31px;
+  font-size: 12px;
+}
+
+.tag,
+.count-pill {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 10px;
+}
+
+.tag {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.tag-normal {
+  background: rgba(108, 117, 125, .1);
+  color: #6c757d;
+}
+
+.tag-potential {
+  background: #fff3cd;
+  color: #997404;
+}
+
+.tag-vip {
+  background: #f8d7da;
+  color: #b02a37;
+}
+
+.count-pill {
+  border-radius: 6px;
+  background: #e4f2fc;
+  color: #287fbd;
+  font-weight: 700;
+}
+
+/* Sắp xếp ô tìm kiếm, bộ lọc nhóm và nút xuất PDF trên desktop. */
+.search-box {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: 380px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.customer-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: min(100%, 700px);
+  min-width: 0;
+}
+
+.customer-filters > .form-select {
+  flex: 0 1 155px;
+  min-width: 120px;
+  font-size: 12px;
+}
+
+.customer-export-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.search-box > .form-select {
+  flex: 0 0 145px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.search-input {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+}
+
+.search-input i {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #899ba4;
+}
+
+.search-input input {
+  padding-left: 33px;
+  font-size: 12px;
+}
+
+/* Cho phép thanh bộ lọc cuộn ngang trên màn hình nhỏ. */
+@media (max-width: 575px) {
+  .panel-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .customer-filters {
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 3px;
+  }
+
+  .customer-filters .search-box {
+    flex: 0 0 380px;
+  }
+
+  .customer-filters > .form-select {
+    flex: 0 0 145px;
+    min-width: 145px;
+  }
+
+  .customer-export-btn {
+    flex: 0 0 auto;
+  }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{CSRF_TOKEN}}">
+  <title>Kết Nối CRM</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="frontend/assets/css/common.css?v=5" rel="stylesheet">
+  <link href="frontend/assets/css/dashboard.css?v=4" rel="stylesheet">
+</head>
+<body data-user-id="{{USER_ID}}" data-user-role="{{USER_ROLE}}" data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.php">
+        <span class="brand-mark">K</span>
+        <span>Kết Nối<small>CRM WORKSPACE</small></span>
+      </a>
+      <div class="side-label">KHÔNG GIAN LÀM VIỆC</div>
+      <nav class="nav flex-column" id="mainNav">
+        <a class="nav-link" href="index.php" data-page="dashboard"><i class="bi bi-grid-1x2"></i>Tổng quan</a>
+        <a class="nav-link" href="index.php?page=customers" data-page="customers"><i class="bi bi-people"></i>Khách hàng</a>
+        <a class="nav-link" href="index.php?page=opportunities" data-page="opportunities"><i class="bi bi-graph-up-arrow"></i>Cơ hội bán hàng</a>
+        <a class="nav-link" href="index.php?page=appointments" data-page="appointments"><i class="bi bi-calendar3"></i>Lịch hẹn <span class="notif-count ms-auto d-none"></span></a>
+        <a class="nav-link" href="index.php?page=activities" data-page="activities"><i class="bi bi-chat-square-text"></i>Hoạt động</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="avatar">{{USER_INITIAL}}</div>
+        <div class="user-meta">
+          <strong>{{USER_NAME}}</strong>
+          <span>{{USER_ROLE_LABEL}}</span>
+        </div>
+        <a class="logout" href="logout.php" title="Đăng xuất"><i class="bi bi-box-arrow-right"></i></a>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="btn btn-light d-lg-none" id="menuToggle"><i class="bi bi-list"></i></button>
+        <div><span class="text-secondary small">Xin chào,</span><strong class="ms-1">{{USER_NAME}}</strong></div>
+        <div class="topbar-right">
+          <span class="live-dot"></span>
+          <span>Hệ thống đang hoạt động</span>
+          <span class="today" id="today"></span>
+        </div>
+      </header>
+      <div class="page-content">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow" id="pageEyebrow">TỔNG QUAN</div>
+            <h1 id="pageTitle">Tổng quan</h1>
+            <p id="pageSubtitle">Theo dõi hoạt động kinh doanh của bạn.</p>
+          </div>
+        </div>
+        <div id="content"></div>
+      </div>
+    </main>
+  </div>
+  <div class="toast-container position-fixed top-0 end-0 p-3" id="toastHost"></div>
+  <template id="dashboardTemplate">
+    <div class="row g-3 mb-4" data-dashboard-stats></div>
+    <div class="row g-3 mb-4" data-dashboard-charts></div>
+    <div class="panel">
+      <div class="panel-heading">
+        <div><h2>Lịch hẹn gần đây</h2></div>
+        <a class="btn btn-primary" href="index.php?page=appointments">
+          Xem lịch hẹn <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+      <div data-dashboard-appointments></div>
+    </div>
+  </template>
+  <template id="dashboardChartTemplate">
+    <div class="col-lg-6">
+      <section class="panel chart-card">
+        <div class="panel-heading">
+          <div>
+            <h2 data-chart-title></h2>
+            <p>Phân bố theo trạng thái</p>
+          </div>
+        </div>
+        <div class="chart-content">
+          <div class="pie-chart" role="img" data-chart-graphic></div>
+          <ul class="chart-legend" data-chart-legend></ul>
+        </div>
+      </section>
+    </div>
+  </template>
+  <template id="dashboardStatTemplate">
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label" data-stat-label></div>
+          <div class="stat-value" data-stat-value></div>
+        </div>
+        <span class="stat-icon" data-stat-icon><i></i></span>
+      </div>
+    </div>
+  </template>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script type="module" src="frontend/assets/js/tabs/dashboard.js?v=5"></script>
+</body>
+</html>
