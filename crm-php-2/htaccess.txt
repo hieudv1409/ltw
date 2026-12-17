@@ -1,0 +1,6 @@
+Options -Indexes
+RewriteEngine On
+
+RewriteRule ^(frontend|backend|database)/ - [L]
+RewriteRule ^$ backend/index.php [L]
+RewriteRule ^(index|login|api|logout)\.php$ backend/$1.php [L,QSA]
